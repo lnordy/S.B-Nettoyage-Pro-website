@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.B-Nettoyage Pro | Premium Cleaning Services</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- AOS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- Global Reset & Fonts --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+html, body { width: 100%; overflow-x: hidden; scroll-behavior: smooth; background: #f0f2f5; color: #222; }
+
+/* --- Glassmorphism Helper --- */
+.glass {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* --- Header --- */
+header {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(12px);
+  padding: 15px 40px; flex-wrap: wrap; transition: 0.3s;
+}
+header.scrolled { background: #00ff99; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+header h1 { font-size: 28px; color: #00cc7a; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; }
+nav a { color: #333; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: #00cc7a; }
+
+/* --- Hero Section --- */
+.hero {
+  position: relative; height: 100vh; display: flex; justify-content: center; align-items: center;
+  text-align: center; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: url("SBN2.png") center/cover no-repeat;
+  transform: scale(1); will-change: transform;
+  animation: zoom 25s ease-in-out infinite;
+  z-index: 0; filter: brightness(0.6);
+}
+.hero-content {
+  position: relative; z-index: 1; color: #fff; max-width: 90%; padding: 30px;
+}
+.hero-content.glass { padding: 50px 20px; }
+.hero h2 { font-size: 42px; margin-bottom: 15px; }
+.hero p { font-size: 18px; margin-bottom: 25px; }
+.hero button {
+  padding: 14px 30px; border: none; background: #00ff99;
+  color: #000; font-size: 16px; border-radius: 50px; cursor: pointer; font-weight: 700;
+  transition: 0.3s;
+}
+.hero button:hover { background: #00cc7a; color: #fff; }
+
+/* Hero animation */
+@keyframes zoom { 0%{transform: scale(1);} 50%{transform: scale(1.05);} 100%{transform: scale(1);} }
+
+/* --- Sections --- */
+section { padding: 80px 40px; }
+section h2 { font-size: 34px; text-align: center; margin-bottom: 40px; color: #0f4c75; }
+
+/* About & Services */
+.about p, .services p { text-align: center; font-size: 18px; max-width: 800px; margin: auto; }
+.service-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.service {
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(12px);
+  flex: 1 1 250px; max-width: 300px;
+  padding: 25px; border-radius: 20px;
+  text-align: center; transition: 0.3s; box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.service:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+.service i { font-size: 48px; color: #00cc7a; margin-bottom: 15px; }
+
+/* Booking Form */
+.booking-form {
+  max-width: 500px; margin: 40px auto; padding: 25px; border-radius: 20px;
+}
+.booking-form.glass {
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.booking-form label { display: block; margin: 15px 0 5px; font-weight: 600; }
+.booking-form input, .booking-form select, .booking-form textarea {
+  width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ccc; margin-bottom: 15px;
+}
+.booking-form button { padding: 14px 30px; border-radius: 50px; border: none; background: #00ff99; color: #000; font-weight: 700; cursor: pointer; transition: 0.3s; }
+.booking-form button:hover { background: #00cc7a; color: #fff; }
+
+/* Map Section */
+.map-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 20px; margin: 20px auto; }
+.map-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+/* Contact */
+.contact { background: #0f4c75; color: #fff; text-align: center; padding: 60px 20px; }
+.contact p { margin: 10px 0; font-size: 18px; }
+
+/* Footer */
+footer { background: #111; color: #fff; text-align: center; padding: 25px; }
+.social a { color: #fff; margin: 0 12px; font-size: 22px; }
+.social a:hover { color: #00ff99; }
+
+/* WhatsApp */
+.whatsapp-btn { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; border-radius: 50%; padding: 15px; font-size: 28px; z-index: 999; display: flex; align-items: center; justify-content: center; }
+
+/* --- Responsive --- */
+@media screen and (max-width: 320px){ .hero h2{font-size:38px;} .hero p{font-size:17px;} section{padding:60px 30px;} }
+@media screen and (max-width: 320px){
+  header{flex-direction: column; align-items: center; padding: 15px 20px;}
+  nav{flex-direction: column; gap: 10px; margin-top: 10px;}
+  .hero h2{font-size:32px;} .hero p{font-size:15px;}
+  section{padding:40px 20px;}
+  .service{flex: 1 1 90%; max-width: 90%;}
+  .booking-form{padding:20px;}
+}
+@media screen and (max-width: 320px){
+  header h1{font-size:22px;}
+  .hero h2{font-size:28px;} .hero p{font-size:14px;}
+  .booking-form button{width:100%; padding:12px 0;}
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">
+  <h1>S.B-Nettoyage PRO</h1>
+  <nav>
+    <a href="#home">Menu</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content glass" data-aos="fade-up">
+    <h2>Votre Expert en Nettoyage Professionnel</h2>
+    <p>SB-Nettoyage vous offre des services haut de gamme pour maisons, bureaux et locaux commerciaux.</p>
+    <button>Demander un Devis</button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>À propos de nous</h2>
+  <p>SB-Nettoyage utilise des techniques modernes et des produits écologiques pour assurer un environnement propre et sain.</p>
+</section>
+
+<section class="services" id="services">
+  <h2>Nos Services</h2>
+  <div class="service-box">
+    <div class="service glass" data-aos="fade-right"><i class="fas fa-broom"></i><h3>Nettoyage Résidentiel</h3><p>Maisons, appartements, immeubles.</p></div>
+    <div class="service glass" data-aos="fade-up"><i class="fas fa-building"></i><h3>Nettoyage Commercial</h3><p>Bureaux, magasins, entreprises.</p></div>
+    <div class="service glass" data-aos="fade-left"><i class="fas fa-spray-can-sparkles"></i><h3>Nettoyage Profond</h3><p>Désinfection complète professionnelle.</p></div>
+  </div>
+</section>
+
+<section class="map-section">
+  <h2>📍 Notre Localisation</h2>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2609.9205873247593!2d1.9721296758463756!3d49.14513217137253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6f1ad30738ba7%3A0xcb12e62a538dd969!2s2%20All.%20du%20Grand%20Pr%C3%A9%2C%2095640%20Marines!5e0!3m2!1sen!2sfr!4v1770981493398!5m2!1sen!2sfr" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <h2>Réservez votre service</h2>
+  <div class="booking-form glass">
+    <label>Nom:</label><input type="text" id="name">
+    <label>Email:</label><input type="email" id="email">
+    <label>Service:</label>
+    <select id="service">
+      <option value="residential">Nettoyage Résidentiel</option>
+      <option value="commercial">Nettoyage Commercial</option>
+      <option value="deep">Nettoyage Profond</option>
+    </select>
+    <label>Date:</label><input type="date" id="date">
+    <label>Heure:</label><input type="time" id="time">
+    <button onclick="bookNow()">Réserver</button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <p><i class="fas fa-envelope"></i> contact@sbnettoyagepro.com</p>
+  <p><i class="fas fa-phone"></i> Tél fix: +33 961286238</p>
+  <p><i class="fas fa-phone"></i> Tel: +33 772133187</p>
+  <p><i class="fas fa-location-dot"></i> Adresse: 2, allée du Grand Pré, 95640 Marines</p>
+</section>
+
+<footer>
+  <p>© 2026 S.B Nettoyage PRO — Tous droits réservés</p>
+</footer>
+
+<a href="https://wa.me/+330772133187" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({duration:1000,once:true});
+function bookNow(){ alert("Réservation envoyée !"); }
+window.addEventListener('scroll',()=>{ document.getElementById('header').classList.toggle('scrolled',window.scrollY>50); });
+</script>
+
+</body>
+</html>
